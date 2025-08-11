@@ -1,3 +1,4 @@
+// tailwind.config.js
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,15 +8,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        felix: {
-          purple: '#5744f6',
-          blue: '#1e3a8a',
-          lightgray: '#f5f7fa',
-          darkgray: '#4b5563',
-          formborder: '#d1d5db',
-        }
-      }
+        'felix-purple': '#4F46E5',
+      },
     },
   },
-  plugins: [],
+  plugins: [
+    // This plugin adds the 'scrollbar-hide' utility
+    function({ addUtilities }) {
+      const newUtilities = {
+        '.scrollbar-hide': {
+          /* For IE, Edge and Firefox */
+          '-ms-overflow-style': 'none',
+          'scrollbar-width': 'none',
+          /* For Chrome, Safari and Opera */
+          '&::-webkit-scrollbar': {
+            display: 'none',
+          }
+        }
+      }
+      addUtilities(newUtilities)
+    }
+  ],
 }
